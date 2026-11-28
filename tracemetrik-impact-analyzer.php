@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: TraceMetrik – Impact Analyzer
- * Description: Record plugin changes and compare website diagnostic snapshots.
+ * Plugin Name: TraceMetrik – WordPress Performance & Impact Analyzer
+ * Description: Monitor WordPress performance, investigate plugin impact, compare diagnostic snapshots and export reports to CSV.
  * Version: 1.0.0
  * Requires at least: 6.4
  * Requires PHP: 7.4

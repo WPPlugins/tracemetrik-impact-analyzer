@@ -1,5 +1,5 @@
-=== TraceMetrik - Impact Analyzer ===
-Contributors: YOUR_WORDPRESS_ORG_USERNAME
+=== TraceMetrik – WordPress Performance & Impact Analyzer ===
+Contributors: Riddhi sharma 
 Tags: debugging, performance, plugin monitoring, diagnostics
 Requires at least: 6.4
 Tested up to: 7.1
@@ -8,80 +8,96 @@ Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Compare website diagnostics before and after plugin changes.
+Compare WordPress website diagnostics before and after plugin changes. Monitor PHP execution time, memory usage, database queries, HTTP response duration, and observed plugin activity. Compare diagnostic snapshots and export reports to CSV.
 
 == Description ==
 
-Run an anonymous homepage or selected public page loopback scan and compare the latest two snapshots. Records HTTP response duration and status, peak PHP memory, database query count, PHP duration, and a limited fatal-error indicator when the authenticated probe executes. Captures active plugin versions and observed plugin lifecycle events. Keeps up to 30 scans and 30 activity records locally. CSV exports contain scan metrics and page URL. Existing scan history is retained across upgrades. No external service, telemetry, or automatic plugin changes.
+Understand what changes on your WordPress website when plugins are installed, updated, or modified.
+
+TraceMetrik – WordPress Performance & Impact Analyzer helps administrators investigate website performance changes using diagnostic snapshots and plugin activity observations.
+
+Key Features
+
+Website Performance Monitoring: Measure HTTP response duration, HTTP status, PHP execution duration, peak PHP memory, and database query count during diagnostic scans.
+Before-and-After Comparison: Compare the latest two diagnostic snapshots to identify changes in measured performance metrics.
+Plugin Activity Tracking: Capture active plugin versions and observed plugin lifecycle events.
+Diagnostic Reports: View scan results and compare changes in website performance.
+CSV Export: Export diagnostic records and associated page URLs for further analysis.
+Selected Page Scanning: Run diagnostic scans against the homepage or a selected public page.
+Local Data Storage: Keep diagnostic records in your WordPress database.
+Privacy Focused: No external service, telemetry, or automatic plugin modifications.
+How It Works
+
+Run a baseline diagnostic scan.
+Install, update, or change a plugin.
+Run another scan on the same page.
+Compare the latest two diagnostic snapshots.
+Export diagnostic data to CSV when needed.
+TraceMetrik retains up to 30 diagnostic scans and 30 plugin activity records locally. Existing scan history is retained across upgrades.
+
+Important Technical Notes
+
+HTTP response duration is not equivalent to browser page-load time, Time to First Byte (TTFB), or Core Web Vitals.
+
+The diagnostic results provide performance observations and correlations. They do not establish confirmed plugin conflicts or prove that a particular plugin caused a performance change.
+
+Some diagnostic metrics may be unavailable if the probe cannot execute successfully.
 
 == Installation ==
 
 1. Upload the ZIP through Plugins > Add New > Upload Plugin.
-2. Activate the plugin.
+2. Activate TraceMetrik.
 3. Open Tools > TraceMetrik – Impact Analyzer.
-4. Run a baseline scan on staging, change one plugin, and run another scan.
+4. Run a baseline scan on a staging website.
+5. Change or update a plugin.
+6. Run another scan and compare the results.
+
 
 == Frequently Asked Questions ==
 
-= Why are metrics unavailable? =
+= Why are some diagnostic metrics unavailable? =
 
-Caching, firewall restrictions, redirects, blocked loopback requests, or early PHP failures may prevent the diagnostic probe from executing. HTTP duration is not browser page load or TTFB. The fatal indicator is not a comprehensive error log. Results show correlation, not confirmed causation. Installation events may lack plugin identifiers in some upgrader flows.
+Caching, firewall restrictions, redirects, blocked loopback requests, or early PHP failures may prevent the diagnostic probe from executing.
 
-= Does this test checkout or JavaScript? =
+HTTP duration is not browser page-load time or TTFB. The fatal-error indicator is limited and is not a comprehensive PHP error log.
 
-No. Browser tests, visual comparisons, automatic isolation, scheduled scans, alerts and rollback are outside this MVP.
+Results show correlations and observed changes, not confirmed causation. Plugin installation events may lack plugin identifiers in some upgrader flows.
+
+= Does TraceMetrik test checkout functionality or JavaScript performance? =
+
+No. Browser-based testing, JavaScript profiling, visual comparisons, automatic plugin isolation, scheduled scans, alerts, and rollback are outside the current MVP.
+
+= Does TraceMetrik automatically deactivate plugins? =
+
+No. TraceMetrik does not automatically deactivate, modify, or roll back plugins.
 
 = Is multisite supported? =
 
-This MVP targets single-site installations. Network-wide monitoring and cleanup are not implemented.
+The current version targets single-site WordPress installations. Network-wide monitoring and cleanup are not implemented.
 
 == Privacy ==
 
-Diagnostic records are stored in the local WordPress database. Records may include public page URLs, plugin names and versions, external HTTP hostnames observed during the probe, and plugin-relative error locations. SQL text, credentials, and raw error messages are not recorded. The plugin itself does not transmit diagnostic records to third parties. A manually initiated scan loads a public page on the same site, which may trigger the site's existing integrations. Administrators can export or clear records. Uninstall removes records for the current site.
+Diagnostic records are stored in the local WordPress database.
+
+Records may include public page URLs, plugin names and versions, external HTTP hostnames observed during the probe, and plugin-relative error locations.
+
+SQL text, credentials, and raw error messages are not recorded.
+
+The plugin itself does not transmit diagnostic records to third parties.
+
+A manually initiated scan loads a public page on the same website, which may trigger existing website integrations.
+
+Administrators can export or clear diagnostic records. Uninstalling the plugin removes records for the current site.
 
 == Screenshots ==
 
-1. Add an accurate description of screenshot-1.png.
-2. Add an accurate description of screenshot-2.png.
+1. Main dashboard showing the diagnostic summary and scan information.
+2. Website diagnostic scan results showing HTTP response duration, PHP execution duration, memory usage, and database query count.
+3. Comparison between two diagnostic snapshots showing changes in measured website performance.
+4. Plugin activity information showing observed plugin lifecycle events and version details.
+5. CSV export interface for downloading diagnostic records.
+6. CSV export interface for downloading diagnostic records.
 
 == Changelog ==
-
-= 1.3.5 =
-* Rename to TraceMetrik and update slug, text domain and admin links. Preserve existing diagnostic storage.
-
-= 1.3.4 =
-* Remove restricted naming term from display name, slug and text domain.
-
-= 1.3.3 =
-* Prevent duplicate class declarations with the legacy plugin and avoid duplicate monitoring hooks during migration.
-
-= 1.3.2 =
-* Rename plugin and update text domain and admin links.
-* Make scan nonce verification explicit and sanitize page selection.
-* Render page options with individually escaped attributes and labels.
-
-= 1.3.1 =
-* Add dashboard feedback for completed scans, clearing data and invalid or busy requests.
-* Prevent clearing records during an active scan and remove temporary probe data when clearing.
-* Handle missing probe metrics and normalize fallback page selection.
-* Add privacy documentation and bundled GPL license.
-
-= 1.3.0 =
-* Bounded probe-only database query attribution without storing SQL.
-* Observed HTTP request timing and timed-call counts.
-* Median response time from three to five matching successful scans.
-* Profiling is partial and adds overhead; total per-plugin execution time is not measured.
-
-= 1.2.0 =
-* Probe-only HTTP call attribution and duplicate registered script source warnings.
-* Retain selected page after scanning. Single-change association report.
-* No automatic plugin deactivation or confirmed conflict diagnosis.
-
-= 1.1.0 =
-* Responsive dashboard, summary cards, response history chart and percentage changes.
-* Selected public page scans with same-page comparison.
-* Installed plugin display names and limited plugin-relative fatal error location.
-* Existing storage keys and uninstall behavior retained.
-
 = 1.0.0 =
 * Initial diagnostic MVP.
