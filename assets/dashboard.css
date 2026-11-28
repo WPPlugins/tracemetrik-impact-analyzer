@@ -1,0 +1,18 @@
+/* Styles scoped to the TraceMetrik – Impact Analyzer screen. */
+.wpia-dashboard { max-width: 1500px; }
+.wpia-dashboard h1 { font-size: 27px; font-weight: 600; margin-bottom: 12px; }
+.wpia-dashboard h2 { margin-top: 24px; }
+.wpia-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0; }
+.wpia-actions form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wpia-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 12px; margin: 20px 0; }
+.wpia-card,.wpia-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 18px; }
+.wpia-card span { display: block; color: #50575e; }
+.wpia-card strong { display: block; font-size: 25px; line-height: 1.5; margin-top: 5px; }
+.wpia-panel h2:first-child { margin-top: 0; }
+.wpia-worse { color: #b32d2e; font-weight: 600; }
+.wpia-better { color: #007017; font-weight: 600; }
+.wpia-neutral { color: #50575e; }
+.wpia-chart-row { display: grid; grid-template-columns: 130px minmax(60px,1fr) 85px; gap: 12px; align-items: center; margin: 9px 0; }
+.wpia-chart-row meter { width: 100%; height: 22px; }
+.wpia-dashboard table { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .wpia-card { padding: 12px; } .wpia-chart-row { grid-template-columns: 95px 1fr 65px; gap: 6px; } }
